@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0b1420"/>
+<title>증바람 무한스킬 | 대마법사 무한쿨 계산기</title>
+<meta name="description" content="리그 오브 레전드 아수라장 대마법사 증강: 챔피언별 스킬 레벨, 환급량, 최소 스킬 가속을 계산합니다."/>
+<style>
+:root{color-scheme:dark;--bg:#07111c;--surface:#102132;--surface2:#152b3e;--line:#2c4557;--ink:#f1f6f6;--muted:#a5b7bd;--mint:#73ecd0;--gold:#f4ce82;--red:#ff99a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 800px 500px at 10% -10%,#244354 0,transparent 75%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.55}main{max-width:1130px;margin:auto;padding:24px 18px 80px}a{color:var(--mint)}.top{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.8px}.seal{border:1px solid var(--gold);border-radius:8px;padding:6px 8px}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:16px 0 10px;letter-spacing:-1.5px}.sub{color:var(--muted);max-width:770px;margin:0 0 24px}h2{font-size:21px;letter-spacing:-.6px;margin:0 0 14px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:rgba(16,33,50,.95);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 16px 42px #0002}.label{display:block;color:#bbccd2;font-size:13px;font-weight:700;margin-bottom:7px}.field{margin-bottom:18px}select,input,button{font:inherit;color:var(--ink)}select,input[type=number],input[type=text]{width:100%;border:1px solid #3e5a6b;background:#071926;padding:12px;border-radius:11px;outline:none}select:focus,input:focus{border-color:var(--mint)}button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#20384b;padding:10px 14px;font-weight:700}button:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#0b2827;border:0}.fields2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.smallrow{display:grid;grid-template-columns:1fr 92px;gap:9px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:14px;cursor:pointer}.check input{width:17px;height:17px;accent-color:var(--mint);margin-top:3px}.note{font-size:12px;color:var(--muted);margin:6px 0 0}.pill{font-size:11px;padding:3px 8px;border:1px solid #557181;border-radius:99px;color:#c4dadb;display:inline-block}.big{font-size:clamp(33px,5vw,52px);font-weight:850;letter-spacing:-2px;color:var(--mint);line-height:1.25}.resultline{font-size:14px;color:#d4e5e8}.status{font-weight:800;margin:12px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px}.ok{color:var(--mint);background:#1a3837}.fail{color:var(--gold);background:#433320}.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.stat{background:#071926;border:1px solid #264254;border-radius:12px;padding:13px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}.eq{background:#091722;border-left:3px solid var(--gold);padding:13px;border-radius:0 9px 9px 0;color:#dce8ee;font-size:13px;overflow-wrap:anywhere}.subsection{margin-top:18px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wide{margin-top:16px}.muted{color:var(--muted)}.presettable{width:100%;border-collapse:collapse;font-size:13px}.presettable td,.presettable th{text-align:left;padding:9px 7px;border-bottom:1px solid #304557}.presettable tr:last-child td{border-bottom:0}.presettable th{color:#9eb9bf}.presettable button{font-size:12px;padding:5px 10px}.footer{font-size:12px;color:var(--muted);margin-top:22px}.ind{color:var(--gold)}.toggle{display:none}.toggle.show{display:block}.customBox{margin-top:10px;padding:12px;border:1px dashed #466177;border-radius:12px}.rowbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hint{font-size:13px;color:var(--muted)}@media(max-width:800px){.layout{grid-template-columns:1fr}.card{padding:18px}.fields2{grid-template-columns:1fr 1fr}}@media(max-width:460px){.fields2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.big{font-size:37px}}
+#champSearch{font-size:16px}.sourceHint{font-size:12px;margin-top:7px;color:var(--gold)}
+#dataStatus{color:var(--mint)}.disabledInput{opacity:.6}.errorInfo{color:var(--red)!important}
+[hidden]{display:none!important}
+.items{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.item{background:#071926;border:1px solid #264254;border-radius:12px;padding:9px;text-align:center;font-size:12px}.item img{width:44px;height:44px;border-radius:8px;display:block;margin:0 auto 6px}.item b{display:block;color:var(--mint);font-size:14px}.item.zero b{color:var(--muted)}.mini img{width:26px;height:26px;border-radius:5px;vertical-align:middle;margin-right:3px}.presettable tr.pick td{background:#1a3837}@media(max-width:800px){.items{grid-template-columns:repeat(3,1fr)}}</style>
+</head>
+<body><main>
+<div class="top"><span class="seal">증바람 무한스킬</span> 개인 수정판 · 원본 <a href="https://dududurit.netlify.app/" target="_blank" rel="noopener">두두두리T 계산기</a> <span class="pill">26.23 일반 데이터 + 26.22 모드 참고값 · 2026.11.20</span></div>
+<h1>대마법사 <span style="color:var(--mint)">무한쿨</span> 계산기</h1>
+<p class="sub">스킬 두 개를 번갈아 쓸 때 <b>기본 쿨타임 30% 환급</b>을 계산합니다. 전체 챔피언을 검색하고 스킬 2개를 선택하세요. 일반 쿨타임 자료와 아수라장 검토값을 구분하고 필요한 최소 스킬 가속을 계산합니다.</p>
+<div class="layout"><section class="card">
+<h2>01 · 챔피언 & 스킬 설정</h2>
+<div class="field"><label class="label" for="champSearch">챔피언 검색 <span id="rosterCount" class="pill" style="margin-left:6px">목록 로딩 중</span></label>
+<input id="champSearch" type="text" placeholder="이름 검색 (예: 애쉬, Lux, Ahri)" autocomplete="off"/>
+<div style="height:8px"></div><select id="champ" aria-label="챔피언 선택"></select>
+<p id="dataStatus" class="note" role="status">라이엇 데이터에서 전체 챔피언 목록을 확인합니다.</p><p id="champnote" class="note"></p></div>
+<div class="field"><label class="check"><input id="modeOverride" type="checkbox" checked/> <span><b>기존 아수라장 참고값 우선 적용</b><br><span class="hint">연구실에서 수동 등록한 기존 챔피언에 적용됩니다. 티모 R 충전시간 보정은 항상 적용됩니다. 미등록 챔피언은 26.23 일반 모드 스킬 데이터가 기본값입니다. 패치 변경은 게임 내 재확인하세요.</span></span></label></div>
+<div class="fields2">
+<div class="field"><label class="label" for="spellA">첫 번째 스킬 A</label><select id="spellA"></select><div class="smallrow" style="margin-top:9px"><select aria-label="A 스킬 레벨" id="rankA"></select><input aria-label="A 기본 쿨타임" type="number" id="cdA" step="0.1" min="0.01"/></div><p class="note" id="cdLabelA">레벨 / 기본 쿨타임(초)</p></div>
+<div class="field"><label class="label" for="spellB">두 번째 스킬 B</label><select id="spellB"></select><div class="smallrow" style="margin-top:9px"><select aria-label="B 스킬 레벨" id="rankB"></select><input aria-label="B 기본 쿨타임" type="number" id="cdB" step="0.1" min="0.01"/></div><p class="note" id="cdLabelB">레벨 / 기본 쿨타임(초)</p></div>
+</div>
+<div class="fields2"><div class="field"><label class="label" for="haste" id="hasteLabel">현재 총 스킬 가속</label><input id="haste" type="number" min="0" max="9999" step="1" value="234"/></div><div class="field"><label class="label" for="refund">대마법사 환급률 (%)</label><input id="refund" type="number" min="0.1" max="100" step="0.1" value="30"/></div></div>
+<div class="field"><label class="check"><input id="purist" type="checkbox"/> <span><b>순수주의자 - 마법사</b> 적용<br><span class="hint">추가 쿨타임 10% 감소(가속과 별도). 상시 공격속도 전환으로 얻은 가속은 위 총 가속에 포함하세요. 미포 W는 아래에서 별도 계산할 수 있습니다.</span></span></label></div>
+<div class="customBox field" id="mfPanel" hidden><label class="check"><input id="mfBuff" type="checkbox" checked/> <span><b>미스 포츈 W(활보) 공격속도 변환</b><br><span class="hint">W 레벨에 따라 가속 자동 추가 · 4초 지속 · 이론 모델</span></span></label><p class="note" id="mfInputNote"></p></div>
+<div class="field"><label class="check"><input id="special" type="checkbox" checked/> <span><b>스킬 자체 쿨타임 환급</b> 포함<span class="hint" style="display:block">예: 질리언 W는 다른 기본 스킬을 추가로 10초 줄임</span></span></label></div>
+<div class="customBox" id="extraPanel"><p class="hint" style="margin:0 0 10px">고급 설정 · 자체 쿨타임 환급(수동 입력 가능)</p><div class="fields2"><div class="field"><label class="label" for="extraA">A 시전 → B 추가 환급(초)</label><input id="extraA" type="number" min="0" value="0" step="0.1"/></div><div class="field"><label class="label" for="extraB">B 시전 → A 추가 환급(초)</label><input id="extraB" type="number" min="0" value="0" step="0.1"/></div></div><p class="note">수동 수정 가능. 스킬 자체 효과·조건부 환급만 입력하세요. 중복 계상 주의.</p></div>
+<div class="btns"><button type="button" id="best" class="primary">현재 두 스킬의 최적 레벨 찾기</button><button type="button" id="reset">추천 레벨 복원</button></div><p class="note">Q/W/E/R 전체 스킬의 레벨과 쿨타임을 불러옵니다. 수치 직접 수정 가능. 모드별 특수 쿨타임·충전형·재시전 스킬은 게임 내 확인이 필요합니다.</p>
+</section>
+<section class="card"><div class="rowbar"><h2>02 · 계산 결과</h2><span id="tag" class="pill">이론값</span></div>
+<div class="hint" id="needLabel">즉시 상호 초기화에 필요한 총 스킬 가속</div><div class="big"><span id="need">234</span> <span style="font-size:21px;letter-spacing:0">가속</span></div>
+<div id="status" class="status ok" role="status">조건 계산 중</div>
+<div class="grid3"><div class="stat"><span id="actLabelA">A 실제 쿨타임</span><b id="actA">–</b></div><div class="stat"><span id="actLabelB">B 실제 쿨타임</span><b id="actB">–</b></div><div class="stat"><span>A → B 환급</span><b id="refA">–</b></div><div class="stat"><span>B → A 환급</span><b id="refB">–</b></div></div>
+<div class="customBox" id="mfResult" hidden><p style="margin:0 0 8px"><b>W 사용 전후 비교</b></p><div class="grid3"><div class="stat"><span>W 추가 가속</span><b id="mfGain">–</b></div><div class="stat"><span>W 활성 총 가속</span><b id="mfTotal">–</b></div><div class="stat"><span>W 미사용 필요 가속</span><b id="mfOffNeed">–</b></div><div class="stat"><span>W 유지 시 필요 상시 가속</span><b id="mfOnNeed">–</b></div></div><p class="note" id="mfStart"></p><p class="note">W 버프 중 두 스킬의 쿨타임이 증가한 가속을 모두 반영한다는 이론값입니다. 첫 W 자체 쿨타임에 버프가 즉시 반영되는지, 만료 시 진행 중 쿨타임이 바뀌는지, 실제 연속 유지 여부는 게임 내 검증이 필요합니다. 평타 패시브 환급은 자동 포함하지 않습니다.</p></div><p class="subsection resultline" id="detail"></p><p class="hint" id="teemoChargeNote" hidden></p><div class="eq" id="math"></div>
+<div class="btns"><button id="copySummary" type="button">결과 복사</button><button id="copyLink" type="button">이 설정 공유 링크 복사</button></div><p class="note" id="copyMessage" aria-live="polite"></p>
+<div class="subsection"><span class="pill ind">읽어 주세요</span><p class="hint">이 계산은 <b>스킬이 시작부터 쿨타임에 들어가고, 다른 쿨다운 중 스킬로 정확히 환급되며, 환급에 기본 쿨타임을 적용한다</b>는 가정의 <b>보수적 수학 기준</b>입니다. 실제 연타는 시전 시간·마나·충전형 스킬·재시전 잠금·패치별 예외·다른 스킬의 쿨타임 여부 때문에 달라질 수 있습니다. ‘충족’은 실전 무한 성공을 보증하지 않습니다.</p></div>
+</section></div>
+<section class="card wide"><div class="rowbar"><h2>03 · 가속 아이템 + 증강 추천</h2><span class="pill">OP.GG 아수라장 16.24 인기 빌드 · 2026.12.18 수집</span></div><p class="hint">선택한 챔피언의 <b>아수라장 인기 핵심 빌드 상위 5개</b> 중 스킬 가속 합이 가장 높은 빌드를 고르고, 남은 칸은 같은 챔피언 인기 아이템 중 가속이 높은 순으로 채웠습니다.</p><div id="buildBox"></div><p class="note">빌드 출처: <a href="https://op.gg/ko/lol/modes/aram-mayhem" target="_blank" rel="noopener">OP.GG 무작위 총력전: 아수라장</a> 챔피언별 핵심 빌드(표시 순서 = 인기 순). 아이템 가속값: Riot Data Dragon 16.24.1 설명문 기준. 아수라장 전용 아이템 조정·증강·모루·룬 가속은 포함하지 않습니다.</p></section>
+<section class="card wide"><div class="rowbar"><h2>04 ·추천 설정 빠른 불러오기</h2><span class="pill">원본 연구실 선정 조합 · 26.22 참고</span></div><p class="hint">기존 연구실 선별 후보입니다. <b>실전 검증 완료 목록이 아닙니다.</b> 일부 조합의 숫자는 이전 버전의 참고값이므로 아수라장 게임 내 쿨타임을 대조하세요.</p><div style="overflow:auto"><table class="presettable"><thead><tr><th>챔피언</th><th>추천 스킬 레벨</th><th>이론 가속</th><th>체크포인트</th><th></th></tr></thead><tbody id="suggestions"></tbody></table></div></section>
+<section class="card wide"><h2>계산 안내</h2><p class="hint">기본 공식: 스킬 A의 기본 쿨타임을 A, 스킬 B를 B, 대마법사 환급률을 p(기본 0.3), 순수주의자에 따른 가속과 합연산되는 쿨감 c(미적용 0, 적용 0.1), 스킬 자체 환급을 X·Y라고 할 때<br><code>필요 가속 = max(0, 100 × (max(B / (p × A + X + c×B), A / (p × B + Y + c×A)) − 1))</code><br>A를 쓰면 B가 p×A+X초 환급되고, B를 쓰면 A가 p×B+Y초 환급됩니다. 스킬 시전 경과시간은 안전하게 0초로 가정했습니다. 순수주의자 10%p 쿨감은 가속을 통한 감소율과 합연산하는 모델입니다. 동일 쿨타임 기준 미적용 234 / 순수주의자 적용 150 가속(정수 최소)입니다.</p><p class="footer">비공식 팬 제작 도구 · Riot Games 공식 도구가 아닙니다 · 원본 계산기: <a href="https://dududurit.netlify.app/" target="_blank" rel="noopener">두두두리T</a> · 아이템·증강 추천 추가 개인 수정판 · 일반 스킬 데이터: Riot Data Dragon 16.23.1 (26.23) · 기존 아수라장 참고값: 26.22 · 아수라장 전수 검증값 아님 · 2026-11-27 티모 R 충전시간 보정 · 2026-12-15 미포 W 가속 비교 추가 (실전 미검증)</p></section>
+</main>
+<script>
+const LEGACY={
+'애쉬':{spells:{E:{name:'매 날리기 (충전형)',cd:[90,80,70,60,50],charged:true},R:{name:'마법의 수정화살',cd:[100,80,60]}},default:['E',4,'R',3],note:'E는 충전형: 실제 충전 복구와 증강의 상호작용을 별도로 검증해야 합니다.',confidence:'충전형 예외 확인'},
+'질리언':{spells:{Q:{name:'시한 폭탄',cd:[10,9.5,9,8.5,8]},W:{name:'되감기 · 아수라장',cd:[13,11,9,7,5]},E:{name:'시간 왜곡 · 아수라장',cd:[13,13,13,13,13]}},default:['Q',1,'W',5],note:'W는 다른 기본 스킬 쿨타임을 추가로 10초 환급. 아수라장 W 13/11/9/7/5, E 13초 적용.',confidence:'모드 변경 적용'},
+'소나':{spells:{Q:{name:'용맹의 찬가 · 아수라장',cd:[10,10,10,10,10]},W:{name:'인내의 아리아',cd:[10,10,10,10,10]}},default:['Q',5,'W',5],note:'아수라장 스킬별 보정 및 스킬별 가속 상태창 재확인 권장.',confidence:'게임 내 재확인'},
+'나미':{spells:{Q:{name:'물의 감옥',cd:[12,11,10,9,8]},W:{name:'밀물 썰물',cd:[10,10,10,10,10]},E:{name:'파도 소환사의 축복',cd:[11,11,11,11,11]}},default:['Q',3,'W',5],note:'Q 적중이 필요하므로 실전 연타 효율은 명중률에 좌우됩니다.',confidence:'실전 미검증'},
+'럭스':{spells:{Q:{name:'빛의 속박',cd:[10,10,10,10,10]},W:{name:'프리즘 보호막',cd:[14,13,12,11,10]},E:{name:'광휘의 특이점',cd:[10,9.5,9,8.5,8]}},default:['Q',5,'W',5],note:'E는 재시전 시점에 따라 쿨타임 시작 시점이 달라질 수 있습니다.',confidence:'E 재시전 주의'},
+'아리':{spells:{Q:{name:'현혹의 구슬',cd:[7,7,7,7,7]},W:{name:'여우불',cd:[9,8,7,6,5]}},default:['Q',5,'W',3],note:'W 3레벨(7초)에 멈추는 것이 쿨타임 일치 지점.',confidence:'쿨타임 확인'},
+'브랜드':{spells:{Q:{name:'불태우기',cd:[8,8,8,8,8]},W:{name:'화염 기둥',cd:[10,9.5,9,8.5,8]},E:{name:'발화',cd:[12,11.25,10.5,9.75,9]}},default:['W',3,'E',5],note:'스킬 피해·스택 효율은 대상에게 적중할 때 달라집니다.',confidence:'실전 미검증'},
+'빅토르':{spells:{Q:{name:'힘의 흡수',cd:[9,8,7,6,5]},E:{name:'죽음의 광선',cd:[12,11,10,9,8]}},default:['Q',2,'E',5],note:'챔피언 스킬 변경·진화 및 모드 스킬 조정은 게임 내 확인 필요.',confidence:'실전 미검증'},
+'바루스':{spells:{Q:{name:'꿰뚫는 화살',cd:[16,15,14,13,12]},E:{name:'퍼붓는 화살',cd:[18,16,14,12,10]}},default:['Q',5,'E',4],note:'Q는 차지·발사 시점과 실제 쿨타임 시작 시점에 주의.',confidence:'차지형 주의'},
+'제라스':{spells:{W:{name:'파멸의 눈',cd:[14,13,12,11,10]},E:{name:'충격 구체',cd:[13,12.5,12,11.5,11]}},default:['W',4,'E',5],note:'Q는 충전 스킬이어서 별도 예외로 취급.',confidence:'실전 미검증'},
+'미스 포츈':{spells:{W:{name:'활보',cd:[12,12,12,12,12]},E:{name:'총알은 비를 타고',cd:[18,17,16,15,14]}},default:['W',5,'E',5],note:'W는 패시브 평타로 자체 쿨이 감소할 수 있고, E는 지속 시간이 있어 실전 활용에 차이가 납니다.',confidence:'일반 쿨타임 확인'},
+'블리츠크랭크':{spells:{Q:{name:'로켓 손',cd:[20,19,18,17,16]},R:{name:'정전기장',cd:[60,40,20]}},default:['Q',1,'R',3],note:'R 3레벨은 챔피언 16레벨에 가능. 그랩 적중 여부와 마나 고려.',confidence:'실전 미검증'},
+'마오카이':{spells:{W:{name:'뒤틀린 전진',cd:[14,13,12,11,10]},E:{name:'묘목 던지기',cd:[14,14,14,14,14]}},default:['W',1,'E',5],note:'E는 묘목 생성·최대 유지 한도에 주의.',confidence:'실전 미검증'},
+'트런들':{spells:{W:{name:'얼음 왕국',cd:[15,15,15,15,15]},E:{name:'얼음 기둥',cd:[24,21.75,19.5,17.25,15]}},default:['W',4,'E',5],note:'장판·기둥 유지 제한과 실전 효과 중첩 여부는 검증 필요.',confidence:'실전 미검증'},
+'라칸':{spells:{Q:{name:'빛나는 깃털',cd:[12,11,10,9,8]},W:{name:'화려한 등장',cd:[16,14.5,13,11.5,10]}},default:['Q',3,'W',5],note:'돌진 및 시전 동작 제한이 있어 즉시 초기화 ≠ 즉시 연속 타격.',confidence:'실전 미검증'},
+'잔나':{spells:{Q:{name:'울부짖는 돌풍',cd:[14,14,14,14,14]},E:{name:'폭풍의 눈',cd:[16,15,14,13,12]}},default:['Q',5,'E',3],note:'Q는 재시전·충전 가능하므로 발동 시점 유의.',confidence:'재시전 주의'},
+'레나타 글라스크':{spells:{Q:{name:'악수',cd:[16,16,16,16,16]},E:{name:'충성 고객 우대',cd:[14,14,14,14,14]}},default:['Q',5,'E',1],note:'Q 재시전 구조와 실제 쿨 시작 시점은 게임 내 점검 필요.',confidence:'재시전 주의'},
+'룰루':{spells:{Q:{name:'반짝반짝 창',cd:[7,7,7,7,7]},E:{name:'도와줘 픽스!',cd:[8,8,8,8,8]}},default:['Q',5,'E',5],note:'버프·디버프 목표의 대상 선택과 마나가 실전 제한.',confidence:'실전 미검증'},
+'모르가나':{spells:{Q:{name:'어둠의 속박',cd:[10,10,10,10,10]},W:{name:'고통의 그림자',cd:[12,12,12,12,12]}},default:['Q',5,'W',5],note:'W 자체 쿨감 패시브와 아수라장 스킬 변경을 게임 내 확인 필요.',confidence:'실전 미검증'},
+'세라핀':{spells:{Q:{name:'고음',cd:[8,8,8,8,8]},E:{name:'비트 발사',cd:[11,11,11,11,11]}},default:['Q',1,'E',5],note:'패시브 이중 시전이 대마법사에 미치는 영향은 미검증.',confidence:'이중 시전 주의'}
+};
+LEGACY['직접 입력']={spells:{A:{name:'직접 입력 A',cd:[10]},B:{name:'직접 입력 B',cd:[10]}},default:['A',1,'B',1],note:'목록에 없는 챔피언도 스킬 A·B의 기본 재사용 대기시간을 직접 입력해서 계산할 수 있습니다.',confidence:'수동 입력 수치'};
+
+// Data Dragon exposes Teemo R's recast lockout, not the ammo recharge.
+const TEEMO_R={name:'유독성 함정 (버섯 충전)',cd:[35,30,25],charged:true,castLockout:0.25};
+const TEEMO_NOTE='R은 설치 간격 0.25초와 버섯 1개 충전 시간 35/30/25초가 별개입니다. 버섯 충전 기준 이론값이며, 아수라장 실전에서 대마법사의 충전 환급 및 R 시전 환급량은 별도 검증이 필요합니다.';
+LEGACY['티모']={spells:{Q:{name:'실명 다트',cd:[7,7,7,7,7]},W:{name:'신속한 이동',cd:[14,14,14,14,14]},E:{name:'맹독 다트 (지속 효과)',cd:[0,0,0,0,0]},R:TEEMO_R},default:['W',5,'R',3],note:TEEMO_NOTE,confidence:'버섯 충전 기준 · 실전 미검증'};
+const $ = id => document.getElementById(id);
+const PATCH='16.23.1';
+const SRC='https://ddragon.leagueoflegends.com/cdn/';
+const CACHE_KEY='dududurit_archmage_roster_'+PATCH;
+const SPELL_KEYS=['Q','W','E','R'];
+const ids=['champ','spellA','spellB','rankA','rankB','cdA','cdB','haste','refund','purist','mfBuff','special','extraA','extraB'];
+const DATA = {};
+const ROSTER = {};
+const DETAILS = {};
+let fullRoster=false, serial=0, currentName='', extraEdit=false;
+let pendingShare=null;
+const defaultHaste=234;
+const fallbackNames = Object.keys(LEGACY).filter(x=>x!=='직접 입력');
+function fmt(v,d=2){return Number.isFinite(v)?(+v.toFixed(d)).toLocaleString('ko-KR'):'–';}
+function num(v){return Number(v);}
+function makeOpt(value,label){const el=document.createElement('option');el.value=value;el.textContent=label;return el;}
+function selectOptions(el,entries,chosen){el.replaceChildren(...entries.map(([v,t])=>makeOpt(v,t)));if(chosen!==undefined&&entries.some(x=>String(x[0])===String(chosen)))el.value=String(chosen);}
+function freshSpells(raw){
+ const sp={};
+ for(let i=0;i<4;i++){
+  const spell=raw[i];if(!spell)continue;
+  const nums=(Array.isArray(spell.cooldown)?spell.cooldown:[]).map(Number).filter(Number.isFinite);
+  const maxRank=Number(spell.maxrank)||nums.length;
+  if(!nums.length)continue;
+  sp[SPELL_KEYS[i]]={name:spell.name||SPELL_KEYS[i],cd:nums.slice(0,Math.max(1,maxRank)),unverified:true};
+ }
+ return sp;
+}
+async function getJSON(path){
+ const urls=[];
+ if(['https:','http:'].includes(location.protocol)) urls.push('/riot/'+path);
+ urls.push(SRC+path);
+ let failure;
+ for(const url of urls){try{const response=await fetch(url,{cache:'force-cache'});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}catch(e){failure=e;}}
+ throw failure||Error('다운로드 실패');
+}
+async function getRoster(){
+ const cached=(()=>{try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(e){return null}})();
+ if(cached&&Object.keys(cached).length>100){Object.assign(ROSTER,cached);fullRoster=true;fillRoster();}
+ try{
+  const raw=await getJSON(PATCH+'/data/ko_KR/champion.json');
+  const list={};for(const [id,data] of Object.entries(raw.data||{})){list[data.name]={id,name:data.name,english:data.id}};
+  if(Object.keys(list).length<150)throw Error('챔피언 수가 비정상적으로 적습니다');
+  Object.keys(ROSTER).forEach(k=>delete ROSTER[k]);Object.assign(ROSTER,list);fullRoster=true;
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(list))}catch(e){}
+  fillRoster();
+ }catch(e){
+  if(!fullRoster){fillRoster();$('dataStatus').textContent='전체 명단 온라인 조회 실패 · 기존 연구실 챔피언만 표시됩니다. 사이트 접속 및 네트워크를 확인하세요.';$('dataStatus').classList.add('errorInfo');}
+ }
+}
+function filterMatch(name,q){const info=ROSTER[name];const src=[name,info?.id||'',info?.english||''].join(' ').toLocaleLowerCase();return src.includes(q);}
+function fillRoster(){
+ const all=fullRoster?Object.keys(ROSTER):fallbackNames;
+ const q=$('champSearch').value.trim().toLocaleLowerCase();
+ const available=all.filter(name=>filterMatch(name,q)).sort((a,b)=>a.localeCompare(b,'ko'));
+ // Keep the currently selected champion selectable while a search is being typed.
+ const opts=available.map(name=>[name,name]);
+ if(!q||'직접 입력'.includes(q))opts.push(['직접 입력','직접 입력 (쿨타임 수동 계산)']);
+ const before=currentName||$('champ').value;
+ selectOptions($('champ'),[['','— 챔피언 선택 —'],...opts],opts.some(x=>x[0]===before)?before:'');
+ $('rosterCount').textContent=fullRoster?`${all.length}명 중 ${available.length}명`:`기존 ${fallbackNames.length}명 · 전체 연결 중`;
+ if(fullRoster){$('dataStatus').textContent=`공식 26.23 전체 챔피언 ${all.length}명 목록 연결됨 · 개별 스킬은 선택할 때 불러옵니다.`;$('dataStatus').classList.remove('errorInfo');}
+}
+function getSpells(){return DATA[currentName]?.spells||{};}
+function getSpecial(x){return !!(x==='질리언'&&$('modeOverride').checked&&DATA[x]?.modeOverride);}
+function setExtra(){
+ const a=$('spellA').value,b=$('spellB').value;
+ if(!extraEdit){$('extraA').value=getSpecial(currentName)&&a==='W'&&['Q','E'].includes(b)?10:0;$('extraB').value=getSpecial(currentName)&&b==='W'&&['Q','E'].includes(a)?10:0;}
+}
+function setRanks(side,rank){
+ const sp=getSpells()[$('spell'+side).value];if(!sp){selectOptions($('rank'+side),[]);$('cd'+side).value='';return;}
+ const sel=Number(rank)||1;
+ selectOptions($('rank'+side),sp.cd.map((v,i)=>[i+1,`${i+1}레벨${v<=0?' (0초)': ''}`]),Math.min(sp.cd.length,sel));
+ updateCD(side,false);
+}
+function updateCD(side,draw=true){
+ const sp=getSpells()[$('spell'+side).value],rank=Number($('rank'+side).value);
+ $('cd'+side).value=(sp&&Number.isFinite(sp.cd[rank-1]))?sp.cd[rank-1]:'';
+ if(draw){extraEdit=false;setExtra();render();}
+}
+function putSpells(defaults){
+ const spells=getSpells();const opts=Object.entries(spells).map(([key,item])=>[key,`${key} · ${item.name}`]);
+ const a=spells[defaults[0]]?defaults[0]:Object.keys(spells)[0];
+ const b=spells[defaults[2]]&&defaults[2]!==a?defaults[2]:Object.keys(spells).find(x=>x!==a);
+ if(!a||!b){selectOptions($('spellA'),[]);selectOptions($('spellB'),[]);$('cdA').value='';$('cdB').value='';return false;}
+ selectOptions($('spellA'),opts,a);selectOptions($('spellB'),opts,b);
+ setRanks('A',defaults[1]);setRanks('B',defaults[3]);
+ extraEdit=false;setExtra();return true;
+}
+function packagedData(name){const saved=LEGACY[name];const official=DETAILS[name];
+ if(name==='직접 입력')return LEGACY[name];
+ if(!official)return saved||null;
+ if(name==='티모')return {spells:{...official.spells,R:TEEMO_R},default:saved.default,modeOverride:false,confidence:saved.confidence,note:TEEMO_NOTE};
+ const allow=$('modeOverride').checked;
+ const base=official.spells;
+ const mode=saved&&allow;
+ const spells={...base};
+ if(mode)for(const [k,v] of Object.entries(saved.spells))spells[k]={...v,mode:true};
+ const def=mode?saved.default:official.default;
+ return {spells,default:def,modeOverride:!!mode,
+ confidence:mode?'26.22 모드 참고값':'26.23 일반 수치 · 미검증',
+ note:mode?`[기존 아수라장 참고] ${saved.note} · 그 외 스킬은 26.23 일반 데이터입니다.`:'일반 게임용 공식 데이터 기준이며 아수라장 고유 스킬 쿨타임·추가 환급·특수 판정은 별도 확인이 필요합니다.'};
+}
+async function loadChampion(name,override=null){
+ if(!name)return;
+ currentName=name;const token=++serial;let obj=packagedData(name);
+ if(obj){DATA[name]=obj;putSpells(override||obj.default);$('champnote').textContent=obj.note;render();}
+ else{$('champnote').textContent='챔피언 데이터를 불러오는 중...';emptyResult('스킬 데이터를 불러오는 중입니다.');}
+ if(name==='직접 입력'){return;}
+ if(DETAILS[name])return;
+ if(!ROSTER[name]?.id){
+  if(!obj){emptyResult('챔피언의 데이터 ID를 찾지 못했습니다. 검색을 다시 시도하세요.');}
+  return;
+ }
+ try{
+  const raw=await getJSON(PATCH+'/data/ko_KR/champion/'+ROSTER[name].id+'.json');
+  const c=raw.data?.[ROSTER[name].id]||Object.values(raw.data||{})[0];
+  if(!c||!Array.isArray(c.spells))throw Error('스킬 정보 없음');
+  const sp=freshSpells(c.spells);const keys=Object.keys(sp);
+  if(keys.length<2)throw Error('계산 가능한 스킬이 2개 미만');
+  DETAILS[name]={spells:sp,default:[keys[0],sp[keys[0]].cd.length,keys[1],sp[keys[1]].cd.length]};
+  if(token!==serial)return;
+  const recent=state();DATA[name]=packagedData(name);
+  // Do not replace a user-selected combination when asynchronous data arrives.
+  const chosen=(obj&&getSpells()[recent.a]&&getSpells()[recent.b])?[recent.a,recent.ra,recent.b,recent.rb]:override||DATA[name].default;
+  putSpells(chosen);$('champnote').textContent=DATA[name].note;render();
+  if(pendingShare&&pendingShare.c===name){const share=pendingShare;pendingShare=null;applyShare(share);}
+ }catch(e){if(token!==serial)return;
+  if(obj){$('champnote').textContent += ' · 공식 데이터 연결 실패: 이전 연구실 참고값만 표시됩니다.';render();}
+  else{DATA[name]=null;emptyResult('공식 스킬 데이터 불러오기 실패 · 인터넷 연결을 확인하거나 「직접 입력」을 사용하세요.');$('champnote').textContent=String(e.message||e);}
+ }
+}
+function teemoSide(s,side){return s.c==='티모'&&s[side.toLowerCase()]==='R';}
+function syncChargeUI(s){
+ for(const side of ['A','B']){
+  const charge=teemoSide(s,side);
+  $('cdLabel'+side).textContent=charge?'레벨 / 버섯 1개 기본 충전 시간(초)':'레벨 / 기본 쿨타임(초)';
+  $('actLabel'+side).textContent=charge?side+' 버섯 1개 충전 시간':side+' 실제 쿨타임';
+ }
+ const visible=teemoSide(s,'A')||teemoSide(s,'B');
+ $('teemoChargeNote').hidden=!visible;
+ $('teemoChargeNote').textContent=visible?'※ 충전형 이론 모델: R이 다른 스킬에 주는 환급도 기본 충전 시간의 30% (설정 환급률 적용)이고, 다른 스킬의 환급도 R 충전에 적용된다고 가정합니다. 설치 간격 0.25초, 충전 개수 3/4/5, 시전시간 및 궁극기 전용 가속은 별도입니다. 실제 무한 버섯을 보증하지 않습니다.':'';
+}
+// OP.GG ARAM Mayhem 16.24: "boot1,boot2,core1,...,core5" (core items joined by '.'), popularity order.
+const BUILDS={"가렌":"3111,3006,6631.3046.3031,6631.3046.3742,6631.3046.3033,6631.3046.3071,6631.3071.3742","갈리오":"3111,3047,3070.3084.3121.2502,3084.6664.3075,3070.3084.3121.6664,3121.6664.2502,3084.6664.2502","갱플랭크":"3158,3111,3508.6676.3031,3508.6676.3036,6676.3508.3031,3078.6676.3031,3508.3031.3036","그라가스":"3020,3111,6655.4646.4645,6655.4645.3089,6655.4645.4646,6655.4645.3100,6655.4646.3089","그레이브즈":"3111,3006,6676.3031.3036,3134.126697.6676.3036,3134.126697.6676.3031,6676.3031.6673,6676.3031.3072","그웬":"3111,3020,4633.3115.2510,2510.4633.4645,4633.2510.4645,2510.4633.3115,2510.3115.4633","나르":"3111,3047,3078.3071.3053,3078.3071.6333,3078.3071.3091,3078.3091.3053,3078.3053.6333","나미":"3158,3020,3070.6617.2530.3504,3070.6617.2530.6616,3070.6617.2530.3107,3070.6617.3504.2530,3070.2530.6617.3504","나서스":"3111,3047,3078.3110.3065,3078.3065.3110,2503.6653.3116,3078.3110.3075,6662.3065.3075","나피리":"3111,3158,3134.126697.6676.6699,3134.126697.6692.6699,3134.126697.6676.6692,3134.126697.6676.6696,3134.126697.6692.6676","노틸러스":"3111,3047,3070.3084.3121.2502,3070.3084.3121.3075,3070.3084.3121.2504,3070.3084.3121.3083,3084.2502.3075","녹턴":"3111,3158,6676.6696.3073,3134.126697.6696.6676,3134.126697.6676.6696,6676.6696.6694,6676.6696.3814","누누와 윌럼프":"3020,3111,6655.4646.4645,3152.4646.4645,4646.4645.3089,6655.4645.3089,6655.4645.4646","니달리":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4645.4646,6655.4646.3089,6655.3089.4645","니코":"3020,3158,3118.3152.3157,6655.4646.4645,3118.4646.4645,6655.4646.3157,6655.4645.4646","닐라":"3006,3111,6676.3031.3036,6676.3031.6673,6676.6673.3031,6676.3031.6675,6676.6673.3036","다리우스":"3111,3047,3078.3742.6333,3078.3742.4401,6631.3742.4401,3078.3053.3742,3078.3053.6333","다이애나":"3020,3111,4646.4645.3157,4646.4645.3089,3152.4645.3157,3084.2510.4633,3152.4646.4645","드레이븐":"3006,3008,6676.3031.3036,6676.3031.3072,6676.3072.3031,3134.126697.6676.3031,6676.3031.3094","라이즈":"3020,3111,3070.6657.3040.2522,3070.6657.3040.3110,3070.6657.3040.3089,3070.6657.3040.4629,6657.3040.2522","라칸":"3111,3047,3121.3190.3050,3121.3050.3190,3070.3084.3121.2502,3070.3190.3121.3050,3070.3084.3121.3190","람머스":"3111,3047,3075.6665.2502,3075.3068.6665,3075.6665.3083,3075.6665.3143,3075.2504.4401","럭스":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4646.3089,6655.4645.4646,3118.4646.4645","럼블":"3020,3158,6653.3118.4645,3118.6653.4645,6653.4645.3157,6653.3118.3116,6653.4645.3089","레나타 글라스크":"3158,3111,3118.4005.2065,3070.4005.3118.2530,3118.4005.3107,3070.6617.2530.3504,3070.4005.2530.3118","레넥톤":"3111,3047,6610.6333.3065,6692.6610.6333,6692.3071.6333,6610.6333.3053,6692.3161.6333","레오나":"3111,3047,3084.2502.3075,3084.2502.6664,3084.2502.2504,3084.3083.3075,3070.3084.3121.2502","렉사이":"3111,3047,3084.2502.3065,3084.3065.2502,3084.3748.3065,3748.3161.3053,3748.3161.6333","렐":"3111,3047,3070.3084.3121.2502,3084.3075.2504,3070.3084.3121.3075,3084.2502.3075,3084.3075.2502","렝가":"3111,3158,3134.126697.6676.6699,3134.126697.6699.6676,3134.126697.6699.6698,3134.126697.6676.6698,6676.6699.3036","로크":"3020,3111,3100.4645.3089,3100.4646.4645,3100.4645.3157,4646.3100.4645,3100.4645.4646","루시안":"3006,3158,3508.6675.3031,3508.6675.3036,3508.6676.3031,6676.3031.3036,3508.3031.6675","룰루":"3158,3006,3070.6617.2530.3504,3070.6617.3504.2530,3070.6617.2530.3107,3070.2530.6617.3107,3070.6617.2530.3190","르블랑":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4645.4646,6655.4646.3089,6655.4645.3135","리 신":"3111,3047,6692.6610.6333,3134.126697.6692.6333,6692.6610.3071,6692.3071.6333,3134.126697.6676.6692","리븐":"3111,3158,6692.6610.6333,6692.3161.6333,6692.6333.2517,6696.2517.6333,6692.6333.3071","리산드라":"3020,3158,3118.3157.4645,3118.4645.3157,6655.3157.4645,3118.6653.3157,3118.3157.3089","릴리아":"3020,3111,2503.6653.3116,2503.6653.4633,2503.6653.4629,2503.6653.3157,6653.2503.3116","마스터 이":"3006,3111,6676.3153.3031,6676.3031.3036,6676.3031.6675,6676.3153.6333,6676.3031.3153","마오카이":"3111,3047,3070.3084.3121.2502,3070.3084.3121.3065,3121.2502.3065,3070.3084.3121.3075,3070.3084.2502.3065","말자하":"3020,3158,2503.6653.3116,2503.3116.6653,2503.6653.4645,2503.6653.8010,3118.6653.3116","말파이트":"3020,3111,3118.4646.4645,3118.4645.4646,3118.4646.3089,3118.4645.3089,6655.4646.4645","멜":"3020,3158,6655.4645.3089,6655.4645.4629,6655.4645.6653,6655.3089.4645,2503.4645.3089","모데카이저":"3111,3047,4633.3116.3065,4633.3116.6653,4633.3116.3075,3116.4633.3065,6653.3116.4633","모르가나":"3020,3158,2503.6653.3157,2503.6653.3116,2503.3157.6653,2503.6653.4645,2503.3157.3116","문도 박사":"3111,3047,3084.3083.3065,3084.3083.3075,3084.3083.3748,3084.3065.3083,3084.3083.2502","미스 포츈":"3006,3158,6676.6696.6694,6676.3031.3036,6676.6696.3031,6676.3031.3072,2503.6653.4645","밀리오":"3158,3020,3070.6617.2530.3504,6655.4646.4645,3070.6617.3504.2530,3070.6620.2530.6617,6655.4646.3089","바드":"3020,3006,6655.3100.3094,6655.3100.3115,6655.3094.3100,6655.3100.3089,3087.3094.3153","바루스":"3006,3158,3087.3124.3302,6676.3042.6694,3134.126697.3042.6676,3134.126697.6676.3042,3087.3124.3153","바이":"3111,3047,6610.6692.6333,6676.3031.3036,6692.6610.6333,3134.126697.6676.3031,3134.126697.6676.3036","베이가":"3020,3158,6655.4645.3089,3070.6657.3040.3089,6655.3089.4645,6655.4645.4646,6655.4646.4645","베인":"3006,3111,3153.3124.3302,3153.3124.3091,6672.3124.3302,3153.3124.6672,3153.3091.3124","벡스":"3020,3158,6655.4646.4645,6655.4645.4646,6655.4645.3089,6655.4645.3157,6655.4646.3157","벨베스":"3111,3047,6672.3153.3091,6672.3153.6333,6672.3153.6673,3153.6672.3091,6672.3153.3302","벨코즈":"3020,3158,6655.4645.3089,6655.6653.4645,6655.4645.4646,6655.4645.4628,3118.4645.3089","볼리베어":"3111,3020,3087.3146.4645,3087.3146.4646,3084.2502.3065,3087.3146.2510,3084.3075.3065","브라움":"3111,3047,3070.3084.3121.2502,3070.3084.3121.3083,3084.2502.3075,3070.3084.3121.2504,3070.3084.3121.3075","브라이어":"3111,3047,6610.6692.6333,3748.3071.6333,6610.6333.3065,6692.6610.6333,6610.6692.3065","브랜드":"3020,3158,2503.6653.3116,2503.3116.6653,2503.6653.4645,3118.6653.3116,2503.6653.8010","블라디미르":"3020,3158,4633.4629.3089,4633.4629.3065,4646.3089.4645,4646.4645.3089,3152.4633.3089","블리츠크랭크":"3111,3158,3118.4646.4645,3070.3084.3121.3083,3070.3084.3121.2504,3118.4646.3089,3070.3084.3121.3075","비에고":"3111,3047,6672.6676.6673,6676.6673.3031,6676.3031.3036,6676.6673.6333,6672.6676.3036","빅토르":"3020,3158,6655.4645.4646,6655.4645.3089,2503.6653.4645,2503.4645.3089,6655.3100.4645","뽀삐":"3111,3047,3070.3084.3121.2502,3070.3084.3121.2504,3070.3084.3121.3075,3084.2502.3075,3070.3084.3121.3083","사미라":"3111,3008,6676.6673.3031,6676.3031.3036,6676.3031.6673,6676.6673.3036,3134.126697.6676.3031","사이온":"3111,3047,3084.2502.6664,3084.2502.3075,3084.6664.2502,3084.2502.3083,3084.3748.2501","사일러스":"3111,3020,6657.4633.3157,3152.4633.3157,6657.4633.3065,6657.4633.4629,3152.4645.3157","샤코":"3020,3158,2503.6653.4645,6655.6653.4645,3118.6653.4645,6676.6699.3031,6655.4645.4646","세나":"3009,3006,3087.3071.3094,3087.3071.3031,3087.3071.2523,6676.3094.3031,3087.3094.3031","세라핀":"3020,3158,6655.4645.4646,3118.3116.6653,2503.6653.3116,6655.6653.3116,6655.4645.3089","세주아니":"3111,3047,3070.3084.3121.2502,3070.3084.3121.3075,3084.2502.3075,3084.2502.2504,3070.3084.3121.3083","세트":"3111,3047,3084.2501.3083,6631.2501.3053,3084.2501.3053,3084.6631.2501,3084.3083.2501","소나":"3158,3020,3070.6617.2530.3504,3070.6617.2530.6616,3070.6617.2530.6621,6655.3100.4645,3070.6617.2530.3107","소라카":"3158,3009,3070.6617.2530.3083,3070.2530.6617.3083,3070.6617.2530.3107,3070.6617.2530.6621,6657.6617.3083","쉔":"3111,3047,3084.2502.3075,3084.6664.3075,3084.3748.3075,3084.2502.3065,3084.3748.2502","쉬바나":"3111,3047,2510.6653.4633,3078.3161.6333,3084.2510.4633,2510.4633.6653,2510.6653.6333","스몰더":"3158,3008,3508.3161.3094,3508.3161.3031,3508.3094.3031,3070.3078.3042.3161,3070.3508.3042.3161","스웨인":"3111,3047,6657.3116.3065,6657.3116.4633,6657.3116.6653,6657.6653.3116,6657.3065.2502","스카너":"3111,3047,3070.3084.3121.2502,3070.3084.3121.2504,3084.2502.2504,3070.3084.2502.3121,3070.3084.2504.3121","시비르":"3006,3008,3032.6675.3031,3032.6675.3036,3032.3031.6675,3032.3031.3036,3508.6675.3031","신 짜오":"3111,3047,6610.6692.6333,3087.2510.4633,6692.6610.6333,3087.2510.3065,3748.3071.6333","신드라":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4645.4646,6655.4646.3089,2503.4645.3089","신지드":"3009,3111,6657.3116.6653,6657.6653.3116,6657.3116.3742,6657.3116.4401,6653.3116.3742","쓰레쉬":"3111,3047,3070.3084.3121.2502,3070.3084.3121.3083,3084.2502.2504,3084.2502.3075,3084.3083.3075","아리":"3020,3158,6655.4646.4645,6655.4645.3089,3118.4645.3089,6655.4645.4646,3118.4645.4646","아무무":"3111,3047,3118.4646.4645,3070.3068.3121.8020,3070.3068.3121.2502,3070.3068.3121.3075,3118.4646.3089","아우렐리온 솔":"3020,3111,2503.3116.6653,2503.6653.3116,2503.3116.4645,6657.3116.6653,3070.6657.3040.3116","아이번":"3158,3020,3070.6617.2530.3504,3070.6617.2530.3107,3118.3116.6653,3070.6617.2530.6616,3070.6617.2530.6621","아지르":"3020,3006,3115.4645.3089,3115.6653.4645,3115.4645.3157,3115.6653.3116,6655.3115.4645","아칼리":"3020,3111,3146.4645.3157,3146.4645.3089,3146.4645.4646,3146.4646.4645,3152.4646.4645","아크샨":"3006,3111,6676.3031.3036,6676.3031.3094,6676.6672.3031,6672.6676.3031,3115.4645.3089","아트록스":"3111,3047,6692.6610.6333,3134.126697.6610.6333,6692.6333.3065,6610.3161.6333,6692.6610.3065","아펠리오스":"3006,3008,6676.3031.3036,6676.3085.3031,6676.3031.3085,6676.3085.3036,3032.3031.3036","알리스타":"3111,3047,3070.3084.3121.2502,3084.2502.3075,3084.2502.3065,3070.3084.3121.3083,3070.3084.3121.3075","암베사":"3111,3047,6692.3161.6333,6692.3071.6333,3134.126697.6692.6333,6692.3161.3071,6692.3161.3053","애니":"3020,3158,3118.4646.4645,3118.6653.4645,6655.4646.4645,3118.4646.3089,3118.4645.3089","애니비아":"3020,3111,3070.6657.3040.6653,3070.6657.6653.3040,3070.3118.3040.6653,6657.3040.6653,3070.6657.3040.3089","애쉬":"3006,3158,3032.3085.3031,3118.4005.4628,3032.3085.3153,3118.4005.6696,2523.3046.3031","야스오":"3006,3111,3153.6673.3031,6673.3031.6333,3153.3031.6673,3032.6673.3031,6673.3031.3072","에코":"3020,3111,2510.4645.3089,6655.3100.4645,3152.2510.4645,6655.2510.4645,3152.2510.3157","엘리스":"3020,3111,6655.4646.4645,6655.4645.4646,6655.4645.3089,6655.4646.3100,6655.4646.3089","오공":"3111,3047,6610.3078.6333,3078.6610.6333,3078.3071.6333,6610.3078.3071,3078.6610.3071","오로라":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4645.4646,6655.4646.3089,3118.4645.3089","오른":"3111,3047,3084.3083.3075,3084.3083.2504,3084.2502.2504,3084.2502.6665,3084.2504.3075","오리아나":"3020,3158,6655.4645.3089,6655.4646.4645,6655.4645.4646,6655.4646.3089,6655.4645.3135","올라프":"3111,3047,6631.3073.6333,3073.6631.6333,3074.3073.6333,6631.3073.3065,6631.6333.3065","요네":"3006,3111,3153.6673.3031,6673.3031.6333,3153.6673.3091,3153.3031.6673,6673.3153.3031","요릭":"3111,3047,3078.6610.3161,3084.6662.3065,6610.6662.3065,3084.3065.6662,3084.3078.3075","우디르":"3020,3111,3118.6653.4645,3118.6653.3116,3070.3084.3121.3065,3118.4646.4645,6653.3118.4645","우르곳":"3111,3047,3084.3071.3053,3084.3748.3071,3071.3053.6665,3084.3071.3748,3748.3071.3053","워윅":"3111,3047,6631.3153.3065,6631.3153.6333,3074.3153.3065,6631.3065.3075,3084.3065.3075","유나라":"3006,3008,3032.3085.3031,6672.3085.3031,3032.3085.3036,3032.2512.3031,6672.3085.3036","유미":"3158,3020,3070.6617.2530.3504,3070.6617.2530.3222,3070.6617.3222.2530,6655.4645.3089,3070.6617.3504.2530","이렐리아":"3111,3047,3153.3091.6333,3153.6333.3091,3153.6610.6333,3153.6333.3053,3153.6610.3091","이블린":"3020,3111,6655.4646.4645,4646.4645.3089,4646.3100.3089,4646.4645.3100,3118.4646.4645","이즈리얼":"3158,3020,3070.3078.3042.3161,3070.3078.3042.6694,3070.3078.3042.2517,3070.3078.3042.3153,3042.3078.3161","일라오이":"3111,3047,6610.6662.3065,6610.3065.6333,6610.6662.6333,6610.3053.3065,6610.3065.3053","자르반 4세":"3111,3047,6610.6692.6333,3134.126697.6676.6696,3134.126697.6696.6676,6692.6610.6333,6610.6692.3053","자야":"3006,3008,3032.6675.3031,3032.6675.3036,3032.3031.6675,3032.3031.3036,3508.6675.3031","자이라":"3020,3158,2503.6653.3116,2503.3116.6653,2503.6653.4645,3118.6653.3116,3118.6653.4645","자크":"3111,3047,3084.3065.2502,3084.3065.3075,3084.3065.3083,3084.3065.3143,3084.2502.3065","자헨":"3111,3047,6610.6333.3065,3078.6610.6333,6610.6333.2517,3078.6631.6333,6610.6333.3161","잔나":"3158,3020,3070.6617.2530.3504,3070.6617.2530.3107,3070.4005.2530.6617,6655.4628.4645,3070.6617.2530.6621","잭스":"3111,3047,3078.6610.6333,3078.3153.6333,3078.3091.6333,3078.3153.3091,3078.6610.3091","제드":"3158,3111,3134.126697.6696.6699,3134.126697.6699.6696,3134.126697.6696.6676,3134.126697.6699.6676,6699.6696.6694","제라스":"3020,3158,6655.4645.3089,6655.4628.4645,6655.4645.4646,6655.4628.3089,6655.4645.4628","제리":"3006,3008,3032.3085.3031,3032.3085.3036,3032.2512.3031,1038.3095.3085.3031,3087.3085.3031","제이스":"3158,3111,3134.126697.3042.6699,3134.126697.3042.6694,3134.126697.3042.6676,3134.126697.6676.3042,3070.126697.3042.6699","조이":"3020,3158,6655.4646.4645,6655.4645.3089,6655.4646.3089,6655.4645.4646,6655.4646.4628","직스":"3020,3158,6655.4645.3089,6655.6653.4645,6655.4645.4646,6655.4645.6653,2503.6653.4645","진":"3009,3006,6676.3031.3094,6676.3094.3031,6676.3031.3036,3134.126697.6676.3031,3134.126697.6676.3094","질리언":"3020,3158,6655.4646.4645,6655.4646.3089,6655.4645.3089,6655.4645.4646,6655.4646.4628","징크스":"3006,3008,3032.3085.3031,2523.3085.3031,3032.3031.3085,3032.3085.3036,3032.3031.3036","초가스":"3111,3047,3084.3083.3075,3084.3083.2504,3084.3083.2502,3084.2502.2504,6655.4646.4645","카르마":"3020,3158,3118.6655.4645,3118.6655.4646,6655.4646.4645,6655.3118.4645,3118.4645.4646","카밀":"3111,3047,3078.3074.6333,3078.6610.6333,3078.6333.3053,3078.6610.3053,3078.3074.3053","카사딘":"3020,3111,3070.6657.3040.3118,3070.6657.3118.3040,6657.3040.3118,3070.3118.3040.4645,3070.6657.3040.3100","카서스":"3020,3158,3118.6653.4645,3118.4645.3089,2503.6653.4645,3118.4645.6653,3118.4645.4646","카시오페아":"3020,3009,3070.6657.3040.6653,3070.6657.3040.3116,6657.6653.3116,3070.6657.6653.3040,3040.6653.3116","카이사":"3006,3020,6672.3124.3302,6672.3124.3115,6655.4628.4645,3087.3124.3115,6655.4628.3089","카직스":"3158,3111,3134.126697.6676.6699,3134.126697.6699.6694,3134.126697.3042.6676,3134.126697.6676.6694,3134.126697.3042.6699","카타리나":"3020,3008,6672.3153.3302,3146.4646.4645,3146.4645.3089,3100.4645.3089,3146.4645.4646","칼리스타":"3006,3008,3087.3124.3302,3087.3124.3091,3153.3124.3302,3153.3085.3124,3153.3124.3085","케넨":"3020,3158,3152.3157.4645,3152.4646.4645,3152.3157.4646,3152.4645.3089,3152.4645.3157","케이틀린":"3006,3008,6676.3031.3094,6676.3031.3036,6676.3094.3031,3032.3031.3094,3032.3031.3036","케인":"3111,3158,6692.3071.6333,3134.126697.6692.6676,3134.126697.6692.6333,3134.126697.6692.3042,3134.126697.6696.6699","케일":"3006,3009,3115.2510.3089,3153.3124.3302,3153.3124.3091,3115.2510.3124,3115.3124.2510","코그모":"3006,3020,3153.3124.3085,3153.3124.3302,3153.3085.3124,3153.3124.3091,3124.3085.3153","코르키":"3111,3006,3070.3078.3042.6676,3070.3078.3042.3031,3508.6676.3031,3070.3078.3042.3036,6676.3042.3031","퀸":"3006,3008,6676.3031.3036,6676.6699.3036,6676.6699.3031,3032.6676.3031,6676.6699.3814","크산테":"3111,3047,3084.6662.6665,3084.6662.2504,6662.2502.6665,3084.6662.3075,6662.6665.3075","클레드":"3111,3047,3084.3748.2501,3748.3071.3053,3748.6610.3053,3748.3071.2501,6631.6610.3053","키아나":"3158,3111,3134.126697.6696.6699,3134.126697.6699.6696,3134.126697.6699.6676,3134.126697.6699.6694,3134.126697.6696.6676","킨드레드":"3006,3111,3032.6676.3031,6676.3153.3085,6672.6676.3031,6676.3153.3031,3032.3031.3036","타릭":"3111,3047,3070.3084.3121.3065,3070.3084.3121.2502,3121.3065.3075,3070.3084.3121.3075,3070.3084.3065.3121","탈론":"3158,3111,3134.126697.6676.6696,3134.126697.6696.6676,3134.126697.6696.6694,3134.126697.6676.6694,3134.126697.6696.6699","탈리야":"3020,3158,6655.4645.4646,6655.4645.3089,2503.6653.3116,6655.4646.4645,2503.6653.4645","탐 켄치":"3111,3047,3084.2502.3065,3084.3065.2502,3084.2502.3075,3084.3083.3065,3084.3083.2502","트런들":"3111,3047,3084.3065.6662,3078.3153.3065,3084.3065.3075,3084.3153.3065,3084.3075.3153","트리스타나":"3006,3008,3032.6675.3031,3032.3031.6675,3032.3031.3036,3032.6675.3036,6676.6675.3031","트린다미어":"3006,3111,3153.3046.3031,3153.3031.3046,3153.6675.3031,3074.3046.3031,3084.3153.3046","트위스티드 페이트":"3020,3009,6655.3094.3100,6655.3100.3094,6655.3100.4645,6657.3100.3094,6657.3094.3100","트위치":"3006,3008,3032.3085.3031,6676.3085.3031,6676.2512.3031,3032.2512.3031,3032.3085.3036","티모":"3020,3158,3118.6653.4645,3087.3118.6653,3118.6653.2503,3118.6653.3165,3087.6653.3118","파이크":"3158,3111,3134.126697.6696.3814,3134.126697.6696.3142,3134.126697.6696.6676,6676.6696.3814,3134.126697.6696.6699","판테온":"3111,3047,6692.6610.6333,6692.6610.3071,3134.126697.6692.6333,6692.3071.6333,6692.3161.6333","피들스틱":"3020,3158,3118.6653.3157,3118.3157.4645,3118.3157.6653,3118.6653.4645,3118.4645.3157","피오라":"3111,3047,3074.3078.6333,3078.3074.6333,3074.3078.3156,6631.6610.6333,3078.6333.3074","피즈":"3020,3111,6655.3100.3157,3100.4645.3157,6655.3100.4645,3100.4646.3157,3100.4646.4645","하이머딩거":"3020,3158,2503.6653.3116,2503.3116.6653,2503.6653.3089,3118.3116.6653,3118.6653.3116","헤카림":"3111,3047,3070.3161.3042.6333,3070.6692.3042.3161,3070.3161.3042.2517,6692.3161.6333,3161.6333.2517","흐웨이":"3020,3158,2503.6653.4645,2503.4645.3089,2503.6653.3089,2503.6653.3137,6655.4645.3089"};
+// Data Dragon 16.24.1: id -> [name, abilityHaste, isComponent?]
+const ITEMS={"1038":["B.F. 대검",0,1],"2065":["슈렐리아의 군가",15],"2501":["지배자의 피갑옷",0],"2502":["끝없는 절망",15],"2503":["어둠불꽃 횃불",20],"2504":["케이닉 루컨",0],"2510":["황혼과 새벽",20],"2512":["악마사냥꾼의 화살",0],"2517":["끝없는 갈망",0],"2522":["실체화 장비",10],"2523":["마법광학 장치 C44",0],"2530":["악곡의 왕관",0],"3006":["광전사의 군화",0],"3008":["탐욕의 군화",0],"3009":["신속의 장화",0],"3020":["마법사의 신발",0],"3031":["무한의 대검",0],"3032":["윤 탈 야생화살",0],"3033":["필멸자의 운명",0],"3036":["도미닉 경의 인사",0],"3040":["대천사의 포옹",25],"3042":["무라마나",15],"3046":["유령 무희",0],"3047":["판금 장화",0],"3050":["지크의 융합",10],"3053":["스테락의 도전",0],"3065":["정령의 형상",10],"3068":["태양불꽃 방패",10],"3070":["여신의 눈물",0,1],"3071":["칠흑의 양날 도끼",20],"3072":["피바라기",0],"3073":["실험적 마공학판",0],"3074":["굶주린 히드라",15],"3075":["가시 갑옷",0],"3078":["삼위일체",15],"3083":["워모그의 갑옷",0],"3084":["강철심장",0],"3085":["루난의 허리케인",0],"3087":["스태틱의 단검",0],"3089":["라바돈의 죽음모자",0],"3091":["마법사의 최후",0],"3094":["고속 연사포",0],"3095":["폭풍갈퀴",0],"3100":["리치베인",10],"3107":["구원",15],"3110":["얼어붙은 심장",20],"3111":["헤르메스의 발걸음",0],"3115":["내셔의 이빨",15],"3116":["라일라이의 수정홀",0],"3118":["악의",15],"3121":["종말의 겨울",15],"3124":["구인수의 격노검",0],"3134":["톱날 단검",0,1],"3135":["공허의 지팡이",0],"3137":["무덤꽃",20],"3142":["요우무의 유령검",0],"3143":["란두인의 예언",0],"3146":["마법공학 총검",0],"3152":["마법공학 로켓 벨트",10],"3153":["몰락한 왕의 검",0],"3156":["맬모셔스의 아귀",15],"3157":["존야의 모래시계",0],"3158":["명석함의 아이오니아 장화",10],"3161":["쇼진의 창",0],"3165":["모렐로노미콘",15],"3190":["강철의 솔라리 펜던트",10],"3222":["미카엘의 축복",15],"3302":["경계",0],"3504":["불타는 향로",0],"3508":["정수 약탈자",20],"3742":["망자의 갑옷",0],"3748":["거대한 히드라",0],"3814":["밤의 끝자락",0],"4005":["제국의 명령",15],"4401":["대자연의 힘",0],"4628":["지평선의 초점",25],"4629":["우주의 추진력",25],"4633":["균열 생성기",15],"4645":["그림자불꽃",0],"4646":["폭풍 쇄도",0],"6333":["죽음의 무도",15],"6610":["갈라진 하늘",10],"6616":["흐르는 물의 지팡이",10],"6617":["월석 재생기",20],"6620":["헬리아의 메아리",20],"6621":["새벽심장",0],"6631":["발걸음 분쇄기",0],"6653":["리안드리의 고통",0],"6655":["루덴의 메아리",10],"6657":["영겁의 지팡이",0],"6662":["얼어붙은 건틀릿",20],"6664":["공허한 광휘",10],"6665":["해신 작쇼",0],"6672":["크라켄 학살자",0],"6673":["불멸의 철갑궁",0],"6675":["나보리 명멸검",0],"6676":["징수의 총",0],"6692":["월식",15],"6694":["세릴다의 원한",15],"6696":["원칙의 원형낫",20],"6698":["불경한 히드라",10],"6699":["벼락폭풍검",10],"8010":["핏빛 저주",15],"8020":["심연의 가면",15],"126697":["오만",10]};
+const ITEM_IMG='https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/';
+const IONIAN=3158;
+const ih=id=>ITEMS[id]?.[1]||0, hsum=ids=>ids.reduce((t,id)=>t+ih(id),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hasteBuild(name){
+ const raw=BUILDS[name];if(!raw)return null;
+ const [b1,b2,...cores]=raw.split(','),rows=cores.map(r=>r.split('.').map(Number));
+ const boot=ih(+b2)>ih(+b1)?+b2:+b1;
+ let pick=0;rows.forEach((r,i)=>{if(hsum(r)>hsum(rows[pick]))pick=i;});
+ const full=id=>ITEMS[id]&&!ITEMS[id][2];
+ const legend=rows[pick].filter(full);
+ // Fill to 5 legendaries only from popular cores that share an item with the pick (same build style): haste first, then frequency.
+ const freq={};rows.filter(r=>r.some(id=>legend.includes(id))).flat().filter(full).forEach(id=>freq[id]=(freq[id]||0)+1);
+ const rest=Object.keys(freq).map(Number).filter(id=>!legend.includes(id)).sort((a,b)=>ih(b)-ih(a)||freq[b]-freq[a]);
+ return {rows,pick,boot,items:[boot,...legend,...rest].slice(0,6)};
+}
+// Haste augments. Effects: LoL Wiki "ARAM: Mayhem/Augments" + OP.GG tooltips (16.24).
+// [name, rarity, effect, haste granted to skill key k (null = unusable), counted in auto plan?, icon]
+const AUG_IMG='https://opgg-static.akamaized.net/meta/images/lol/latest/aram-augment/';
+const GEN='GenericAbilityAugmentIcon_Gold.png',PK='545598f858b42c9d.png';
+const only=(key,v)=>k=>k===key?v:0;
+const AUGS={
+ 1068:['되풀이','골드','스킬 가속 +60',()=>60,1,'Recursion_large.png'],
+ 1388:['무한 반복','프리즘','스킬 가속 +60 (처치 관여당 +3)',()=>60,1,'InfiniteRecursion_large.png'],
+ 1004:['기본으로 돌아가기','프리즘','스킬 가속 +70 · 스킬 피해 +35% · 궁극기 영구 봉인',k=>k==='R'?null:70,1,'BackToBasics_large.png'],
+ 1103:['빵과 버터','골드','Q 스킬 가속 +100',only('Q',100),1,GEN],
+ 1150:['빵과 잼','골드','W 스킬 가속 +100',only('W',100),1,GEN],
+ 1151:['빵과 치즈','골드','E 스킬 가속 +100',only('E',100),1,GEN],
+ 3170:['헤비','골드','펜타킬: Q 스킬 가속 +20 · 효과 +10%',only('Q',20),1,PK],
+ 3171:['파워','골드','펜타킬: W 스킬 가속 +20 · 효과 +10%',only('W',20),1,PK],
+ 3172:['스래시','골드','펜타킬: E 스킬 가속 +20 · 효과 +10%',only('E',20),1,PK],
+ 3173:['둠','골드','펜타킬: R 스킬 가속 +20 · 효과 +10%',only('R',20),1,PK],
+ 1349:['궁극의 각성','프리즘','궁극기 가속 +30 · R 사용 시 기본 스킬 초기화 + 15초간 기본 스킬 가속 +300 (재사용 20초)',only('R',30),1,'ZeroHour_large.png'],
+ 1413:['도망갈 수 없어','프리즘','궁극기 가속 +30 · R 사용 시 도발',only('R',30),1,'StuckInHereWithMe_large.png'],
+ 1053:['미친 과학자','프리즘','부활할 때마다 무작위: 작아지면 스킬 가속 +70 (조건부)',()=>0,0,'MadScientist_large.png'],
+ 1373:['축소 엔진','골드','처치 관여 중첩당 스킬 가속 +8 · 사망 시 중첩 65% 손실 (조건부)',()=>0,0,'ShrinkEngine_large.png'],
+ 1030:['유레카','프리즘','주문력의 30%만큼 스킬 가속 (주문력에 따라 다름)',()=>0,0,'Eureka_large.png'],
+ 1019:['돌진','프리즘','돌진·도약·점멸 스킬만 스킬 가속 +175 (해당 스킬만)',()=>0,0,'Dashing_large.png'],
+ 2134:['방출 역장','프리즘','소환사 주문 영역 안(10초)에서 스킬 가속 +150 (조건부)',()=>0,0,'SurgeField_large.png'],
+ 2018:['순수주의자 - 마법사','실버','쿨타임 10% 감소 + 추가 공격 속도 1%당 가속 0.65 → 위 체크박스로 계산',()=>0,0,'PuristCaster_large.png']
+};
+// OP.GG ARAM Mayhem 16.24 augment tier per champion (0 = OP, 1~5, '-' = no data), in AUG_ORDER order.
+const AUG_ORDER=[1068,1388,1004,1053,1373,1030,1349,2134,1019,1103,1150,1151,3170,3171,3172,3173,1413,2018,2087];
+const AUG_TIER=Object.fromEntries(`가렌:22112-25-2222415443;갈리오:1111112512111135211;갱플랭크:01011255-2211415515;그라가스:0111101522311415411;그레이브즈:24112-4524421535-44;그웬:1101111521-10545542;나르:2-512535425213552--;나미:01110125-2124044-11;나서스:00111215-1320515122;나피리:11212-2512231445532;노틸러스:1121332541131145242;녹턴:12512-1522440555543;누누와 윌럼프:12211125-2232155122;니달리:01-100-54122054--11;니코:01421125-2421525-22;닐라:13012-25212205555-4;다리우스:11111-25-1221455242;다이애나:1121211522221145122;드레이븐:5-212-45-2440555---;라이즈:01011045-2110515-11;라칸:1142121514123125122;람머스:2221242554222145142;럭스:01410015-1421515-11;럼블:00411015-1330445511;레나타 글라스크:01510115-2112215211;레넥톤:11312-1522221455221;레오나:1131451541211125131;렉사이:2211254522321415233;렐:11412-1511141155131;렝가:12112-25-2250455-42;로크:221121253243142553-;루시안:1231152524421425-32;룰루:01420215-2113215-11;르블랑:0142102522132155-22;리 신:12112-2522241455532;리븐:01111-1501221425-21;리산드라:0151101542121245111;릴리아:00010025-1400515511;마스터 이:11411-0500540545552;마오카이:0111111522111115211;말자하:01310025-2212415-11;말파이트:0151211522431125122;멜:01110025-1211535-10;모데카이저:11113125-2221245232;모르가나:00010035-1111155301;문도 박사:11504-25-24414341-4;미스 포츈:01110125-2411515-10;밀리오:00110115-1111115-01;바드:12011145-2151155532;바루스:11111225-1221455-22;바이:12112-2511-21425142;베이가:01110025-1211445-11;베인:44511-2511-40255--5;벡스:0111101541221245511;벨베스:23511-455-211415444;벨코즈:01110015-1220455-10;볼리베어:11112115521221152-2;브라움:1141352542221425232;브라이어:11012-2512223145442;브랜드:01410015-2224115-11;블라디미르:01010015-1121245401;블리츠크랭크:01411115-1221545211;비에고:24511-2522440555554;빅토르:00110015-2313505-11;뽀삐:11103-3522110415242;사미라:24412-4542241455554;사이온:22204-25-2241155143;사일러스:0101202504114145421;샤코:0121002511122125511;세나:21111545-1450555-43;세라핀:00210015-1111115-00;세주아니:11314425222-1145242;세트:11104-1554134055142;소나:00010115-2041055-00;소라카:11121225-3222144-12;쉔:1111354513411515542;쉬바나:11511105-2111415111;스몰더:01011525-1241355-22;스웨인:01511115-2221414122;스카너:12113-25-2241145222;시비르:12111-45-2131155-43;신 짜오:1101111522211115452;신드라:00110015-1311515-10;신지드:11200125--220535154;쓰레쉬:1111132541421415221;아리:0041001521210535-10;아무무:1151222532-21325122;아우렐리온 솔:00210025-5401515-51;아이번:01120125-2202504-11;아지르:1211112542241155-45;아칼리:2242212513231455542;아크샨:44322-4554541525--4;아트록스:12212-2532421555423;아펠리오스:44311-45-2--1551-5-;알리스타:0121121521140255111;암베사:01011-1541220455541;애니:00511015-1211245-11;애니비아:12521125-2222325-22;애쉬:12521225--241155-20;야스오:54211-4-2-2-0545555;에코:0131102511420525511;엘리스:11-110-52212114--21;오공:11112-1511121435231;오로라:0101002511320545-51;오른:1241352543222124233;오리아나:00410015-1131145-11;올라프:13512-15-3221225154;요네:24112-252--314555-4;요릭:11211-25-2421535422;우디르:23112225-4441145242;우르곳:24212-4554-24125444;워윅:1211151-51-205552-2;유나라:545124555-441355-5-;유미:0113011-52-01404-01;이렐리아:12112-2511430455--2;이블린:11-1112512221415-25;이즈리얼:0111112521321445-11;일라오이:12414-1553122125142;자르반 4세:12312-1522431445233;자야:22411-25-4223215452;자이라:00210015-2121215-10;자크:1121332533224125232;자헨:01101-1511310435141;잔나:00110125-1311414-01;잭스:1111221522222125-42;제드:01411-1511120445522;제라스:01110025-1220455-11;제리:445114354-421455--4;제이스:00-10--55141054--00;조이:1141102522-21535-21;직스:00110015-1210545-11;진:22111535-2241355-43;질리언:00210015-1020155-00;징크스:33411-45--441255544;초가스:11412225-2341425232;카르마:01510015-2411415411;카밀:13112-2522411445542;카사딘:0151101513421415521;카서스:00511015--4-1525-0-;카시오페아:11111125-2213415422;카이사:11011045-3142155-11;카직스:01011-2532121155-22;카타리나:24522435434315255-3;칼리스타:44111-5553522515-5-;케넨:01521125-2331245-22;케이틀린:22111-4553441445-43;케인:01111-1500141355512;케일:11411135-4414405554;코그모:12111125-4124115-22;코르키:1231152544431415-32;퀸:24111-5542421525-54;크산테:22214-251-221325242;클레드:12111-35225311452-3;키아나:11112-2512131455-22;킨드레드:23122-4522441455--5;타릭:11112415-2411415231;탈론:11411-15222-1155522;탈리야:01011055-1210535-11;탐 켄치:1100424541440545422;트런들:11111215-1211415211;트리스타나:24212-4542431525-54;트린다미어:1251241524421515433;트위스티드 페이트:01010045-01-0245-01;트위치:22412425-4432415-54;티모:00510005-14-0515-00;파이크:01510-1502211445522;판테온:01011-3521121255421;피들스틱:0152112522234145122;피오라:01001-1500140555411;피즈:0101101502403415-11;하이머딩거:01110015-1220345-11;헤카림:00011-0540240455211;흐웨이:01110025-1420545-11`.split(';').map(x=>x.split(':')));
+function augTier(name,id){const ch=(AUG_TIER[name]||'')[AUG_ORDER.indexOf(+id)];return ch&&ch!=='-'?+ch:null;}
+const tierText=t=>t===null?'–':t===0?'OP':t+'티어';
+function augPlan(ctx,itemHaste){
+ const cands=Object.keys(AUGS).map(Number).filter(id=>AUGS[id][4]).map(id=>({id,va:AUGS[id][3](ctx.a),vb:AUGS[id][3](ctx.b)}))
+  .filter(c=>c.va!==null&&c.vb!==null&&(c.va||c.vb));
+ const score=xs=>{const ha=itemHaste+xs.reduce((t,c)=>t+c.va,0),hb=itemHaste+xs.reduce((t,c)=>t+c.vb,0);
+  return {xs,ha,hb,short:Math.max(0,ctx.needA-ha)+Math.max(0,ctx.needB-hb),tiers:xs.reduce((t,c)=>t+(augTier(currentName,c.id)??6),0)};};
+ // Archmage takes one of the 4 augment picks (Lv 3/7/11/15), so try every set of up to 3 others.
+ let best=score([]);
+ const better=(x,y)=>x.short-y.short||x.xs.length-y.xs.length||x.tiers-y.tiers;
+ const walk=(start,xs)=>{const s=score(xs);if(better(s,best)<0)best=s;if(xs.length===3)return;for(let i=start;i<cands.length;i++)walk(i+1,[...xs,cands[i]]);};
+ walk(0,[]);return best;
+}
+function renderAugments(ctx,itemHaste){
+ const aIcon=id=>`<img src="${AUG_IMG}${AUGS[id][5]}" alt="">`,am=augTier(currentName,2087);
+ const head=`<h3 style="margin:22px 0 4px;font-size:17px">증강으로 가속 채우기</h3><p class="hint" style="margin:0">아수라장 증강은 3·7·11·15레벨에 4번 고릅니다. 대마법사 1개를 뺀 <b>나머지 3개</b>로 아래 두 스킬의 필요 가속을 채우는 조합입니다. 이 챔피언의 대마법사 OP.GG 티어: <b>${tierText(am)}</b></p>`;
+ const rowsFor=(a,b)=>Object.keys(AUGS).map(Number).map(id=>({id,va:AUGS[id][3](a),vb:AUGS[id][3](b),t:augTier(currentName,id)}))
+  .sort((x,y)=>AUGS[y.id][4]-AUGS[x.id][4]||((y.va??0)+(y.vb??0))-((x.va??0)+(x.vb??0))||(x.t??9)-(y.t??9));
+ const cell=v=>v===null?'<span class="ind">사용 불가</span>':v?'+'+v:'–';
+ const table=(a,b)=>`<details class="subsection" open><summary class="hint">스킬 가속 증강 전체 (${a}·${b} 적용량 · 이 챔피언 OP.GG 티어)</summary><div style="overflow:auto"><table class="presettable"><thead><tr><th>증강</th><th>등급</th><th>효과</th><th>${a}</th><th>${b}</th><th>티어</th></tr></thead><tbody>${rowsFor(a,b).map(r=>`<tr><td class="mini" style="white-space:nowrap">${aIcon(r.id)}${esc(AUGS[r.id][0])}</td><td style="white-space:nowrap">${AUGS[r.id][1]}</td><td>${esc(AUGS[r.id][2])}</td><td>${AUGS[r.id][4]?cell(r.va):'조건부'}</td><td>${AUGS[r.id][4]?cell(r.vb):'조건부'}</td><td style="white-space:nowrap">${tierText(r.t)}</td></tr>`).join('')}</tbody></table></div></details>`;
+ if(!ctx)return head+table('A','B');
+ const p=augPlan(ctx,itemHaste),nA=Math.ceil(ctx.needA-1e-9),nB=Math.ceil(ctx.needB-1e-9);
+ const line=(k,h,n)=>`${k} 가속 ${h} / 필요 ${n} ${h>=n?'✓':'· 부족 '+(n-h)}`;
+ const cards=p.xs.map(c=>`<div class="item">${aIcon(c.id)}${esc(AUGS[c.id][0])}<b>${c.va===c.vb?'+'+c.va:`${ctx.a} +${c.va} / ${ctx.b} +${c.vb}`}</b></div>`).join('');
+ const status=p.short?`<div class="status fail">△ 아이템 + 증강 3개로도 부족 · ${line(ctx.a,p.ha,nA)} · ${line(ctx.b,p.hb,nB)}<br><span class="hint">조건부 증강(축소 엔진 중첩·유레카·미친 과학자), 모루, 룬, 순수주의자로 나머지를 채워야 합니다.</span></div>`
+  :`<div class="status ok">✓ ${p.xs.length?'아이템 + 증강 '+p.xs.length+'개로':'아이템만으로'} 충족 (이론값) · ${line(ctx.a,p.ha,nA)} · ${line(ctx.b,p.hb,nB)}</div>`;
+ return head+(p.xs.length?`<div class="items" style="grid-template-columns:repeat(3,1fr)">${cards}</div>`:'')+status+`<p class="note">증강은 무작위로 제시되므로 위 조합은 "나오면 고를 우선순위"입니다. 스킬 지정 증강(빵과 ○○, 펜타킬, 궁극기 가속)은 해당 스킬에만 더해서 스킬별로 계산합니다.</p>`+table(ctx.a,ctx.b);
+}
+function renderBuild(ctx){
+ const need=ctx?ctx.need:null;
+ const box=$('buildBox'),d=hasteBuild(currentName);
+ if(!d){box.innerHTML=`<p class="status fail">${!currentName||currentName==='직접 입력'?'챔피언을 선택하면 인기 빌드를 보여줍니다.':'이 챔피언의 아수라장 빌드 통계가 없습니다.'}</p>`;return;}
+ const total=hsum(d.items),icon=id=>`<img src="${ITEM_IMG}${id}.png" alt="" loading="lazy">`;
+ const cards=d.items.map(id=>`<div class="item${ih(id)?'':' zero'}">${icon(id)}${esc(ITEMS[id]?.[0]||id)}<b>${ih(id)?'+'+ih(id):'0'}</b></div>`).join('')+'<div class="item zero"><div style="height:50px"></div>자유 선택<b>상황템</b></div>'.repeat(6-d.items.length);
+ const n=Number.isFinite(need)?Math.ceil(need-1e-9):null,gap=n===null?0:Math.max(0,n-total);
+ const verdict=n===null?'':gap?`<div class="status fail">아이템 가속 ${total} / 필요 ${n} → <b>${gap}</b>은(는) 증강·모루·룬·순수주의자 등으로 채워야 합니다.</div>`:`<div class="status ok">✓ 아이템 가속 ${total}만으로 필요 가속 ${n} 충족 (이론값)</div>`;
+ const bootNote=d.boot===IONIAN?'':`<p class="note">인기 신발에 가속이 없어 ${esc(ITEMS[d.boot]?.[0]||'')}을(를) 넣었습니다. 명석함의 아이오니아 장화로 바꾸면 +${ih(IONIAN)} 가속.</p>`;
+ const rows=d.rows.map((r,i)=>`<tr${i===d.pick?' class="pick"':''}><td>${i+1}${i===d.pick?' ★':''}</td><td class="mini">${r.map(id=>icon(id)+esc(ITEMS[id]?.[0]||id)).join(' · ')}</td><td>${hsum(r)}</td></tr>`).join('');
+ box.innerHTML=`<p class="resultline" style="margin:0"><b>${esc(currentName)}</b> 가속 우선 추천 빌드 · 아이템 스킬 가속 합 <b style="color:var(--mint)">${total}</b></p><div class="items">${cards}</div>${verdict}${bootNote}<details class="subsection"><summary class="hint">인기 핵심 빌드 상위 5개 (★ = 가속 합 최고)</summary><div style="overflow:auto"><table class="presettable"><thead><tr><th>순위</th><th>핵심 아이템</th><th>가속 합</th></tr></thead><tbody>${rows}</tbody></table></div></details>`+renderAugments(ctx,total);
+}
+function emptyResult(msg){renderBuild(null);$('need').textContent='–';$('status').className='status fail';$('status').textContent=msg;['actA','actB','refA','refB'].forEach(id=>$(id).textContent='–');$('detail').textContent='';$('math').textContent='';$('tag').textContent='확인 필요';}
+function state(){return {c:currentName||$('champ').value,a:$('spellA').value,b:$('spellB').value,ra:+$('rankA').value,rb:+$('rankB').value,ca:+$('cdA').value,cb:+$('cdB').value,h:+$('haste').value,p:+$('refund').value,pu:$('purist').checked,sp:$('special').checked,x:+$('extraA').value,y:+$('extraB').value,mo:$('modeOverride').checked,mf:$('mfBuff').checked};}
+const MF_W_AS=[40,55,70,85,100];
+function mfEligible(s){return s.c==='미스 포츈'&&s.pu&&(s.a==='W'||s.b==='W');}
+function mfGain(s){return mfEligible(s)&&s.mf?(MF_W_AS[(s.a==='W'?s.ra:s.rb)-1]||0)*.65:0;}
+function mfBaseNeed(s,r){return Math.max(0,r.need-mfGain(s));}
+function syncMF(s){const eligible=mfEligible(s),active=eligible&&s.mf;
+ $('mfPanel').hidden=!eligible;$('mfResult').hidden=true;
+ $('hasteLabel').textContent=active?'현재 상시 스킬 가속 (W 미사용)':'현재 총 스킬 가속';
+ $('needLabel').textContent=active?'W 유지 가정 · 필요한 상시 스킬 가속':'즉시 상호 초기화에 필요한 총 스킬 가속';
+ $('mfInputNote').textContent=active?'W 사용 전 상태창 가속을 입력하세요. W 추가 가속은 중복 입력하지 마세요.':'선택하면 W 버프 유지 가정으로 계산합니다.';
+}
+// Purist - Caster subtracts 10 percentage points of cooldown from haste reduction (additive CDR model).
+function calc(A,B,p,c,X,Y){
+ if(!(A>0&&B>0&&p>0)||![A,B,p,c,X,Y].every(Number.isFinite))return null;
+ const rA=p*A+X,rB=p*B+Y;
+ if(rA<=0||rB<=0)return null;
+ const needB=100*(B/(rA+c*B)-1),needA=100*(A/(rB+c*A)-1);
+ return {need:Math.max(0,needB,needA),needA:Math.max(0,needA),needB:Math.max(0,needB),rA,rB};
+}
+function render(){
+ const s=state();syncMF(s);syncChargeUI(s);if(!DATA[s.c])return emptyResult('챔피언 스킬 데이터를 불러오는 중입니다.');
+ if(!s.a||!s.b||s.a===s.b)return emptyResult('서로 다른 두 개의 스킬을 선택하세요.');
+ if(!(s.ca>0&&s.cb>0))return emptyResult('0초/특수 스킬은 일반 쿨타임 공식으로 계산할 수 없습니다. 다른 스킬을 선택하세요.');
+ const A=s.ca,B=s.cb,p=s.p/100,c=s.pu?.1:0,X=s.sp?s.x:0,Y=s.sp?s.y:0;
+ const r=calc(A,B,p,c,X,Y);if(!r)return emptyResult('쿨타임, 환급률, 추가 환급을 확인하세요.');
+ const gain=mfGain(s),effective=s.h+gain,baseNeed=mfBaseNeed(s,r);
+ const ratio=Math.max(0,1/(1+effective/100)-c),actA=A*ratio,actB=B*ratio,ok=effective+1e-9>=r.need;
+ $('need').textContent=fmt(Math.ceil(baseNeed-1e-9),0);renderBuild({need:baseNeed,needA:Math.max(0,r.needA-gain),needB:Math.max(0,r.needB-gain),a:s.a,b:s.b});
+ if(mfEligible(s)){
+  const allGain=mfGain({...s,mf:true}),offNeed=Math.ceil(r.need-1e-9),onNeed=Math.ceil(Math.max(0,r.need-allGain)-1e-9);
+  $('mfResult').hidden=false;$('mfGain').textContent='+'+fmt(allGain);$('mfTotal').textContent=s.mf?fmt(s.h+allGain):'–';$('mfOffNeed').textContent=fmt(offNeed,0);$('mfOnNeed').textContent=fmt(onNeed,0);
+  const wNeed=s.a==='W'?r.needA:r.needB,otherNeed=s.a==='W'?r.needB:r.needA;
+  const firstNeed=Math.ceil(Math.max(0,wNeed,otherNeed-allGain)-1e-9);
+  $('mfStart').textContent=`첫 W를 버프 없이 시전하고 그 W의 쿨타임이 시전 순간 고정된다고 가정하면, W→다른 스킬 순서의 필요 상시 가속은 ${firstNeed}입니다. (실전 미검증)`;
+ }
+ $('status').className='status '+(ok?'ok':'fail');
+ $('status').textContent=ok?'✓ 수학적 즉시 초기화 조건 충족 · 실전은 별도 확인':'△ 현재 가속으로는 이론상 조건 미충족';
+ $('actA').textContent=fmt(actA)+'초';$('actB').textContent=fmt(actB)+'초';
+ $('refA').textContent=fmt(r.rA)+'초';$('refB').textContent=fmt(r.rB)+'초';
+ $('detail').textContent=`A 시전 → B : 실제 쿨 ${fmt(actB)}초 / 환급 ${fmt(r.rA)}초 (${actB<=r.rA+1e-9?'충족':'부족 '+fmt(actB-r.rA)+'초'})\nB 시전 → A : 실제 쿨 ${fmt(actA)}초 / 환급 ${fmt(r.rB)}초 (${actA<=r.rB+1e-9?'충족':'부족 '+fmt(actA-r.rB)+'초'})`;
+ $('detail').style.whiteSpace='pre-line';
+ if(gain){$('status').textContent=ok?'✓ W 유지 가정상 조건 충족 · 첫 시전 및 실전 미검증':'△ W 유지 가정에서도 조건 미충족';}
+ $('math').textContent=`필요 가속 = max(0, 100 × [max(${fmt(B,2)} ÷ (${fmt(r.rA,2)} + ${fmt(c*B,2)}), ${fmt(A,2)} ÷ (${fmt(r.rB,2)} + ${fmt(c*A,2)})) − 1]) = ${fmt(r.need,3)} → 정수 ${Math.ceil(r.need-1e-9)}. ${s.pu?'순수주의자 쿨감 10%p 합연산 적용':'순수주의자 미적용'}`;
+ if(gain)$('math').textContent+=` / W 활성 가속 +${fmt(gain)} → 필요 상시 가속 ${fmt(baseNeed,3)} (정수 ${Math.ceil(baseNeed-1e-9)})`;
+ if(teemoSide(s,'A')||teemoSide(s,'B')){
+  $('status').textContent=ok?'✓ 충전 환급 가정상 조건 충족 · 실전 미검증':'△ 충전 환급 가정상 조건 미충족';
+  $('tag').textContent='충전형 가정 · 실전 미검증';
+ }else $('tag').textContent=DATA[s.c]?.confidence||'일반 수치';
+}
+function optimize(){
+ const s=state(),sp=getSpells(),a=sp[s.a],b=sp[s.b];if(!a||!b)return;
+ const p=s.p/100,c=s.pu?.1:0;
+ let solutions=[];
+ for(let i=1;i<=a.cd.length;i++)for(let j=1;j<=b.cd.length;j++){
+  if(!(a.cd[i-1]>0&&b.cd[j-1]>0))continue;
+  // User-entered extra refund is applied to the selected skill pair at all ranks.
+  const X=s.sp?s.x:0,Y=s.sp?s.y:0,sol=calc(a.cd[i-1],b.cd[j-1],p,c,X,Y);
+  if(sol)solutions.push({i,j,...sol,baseNeed:mfBaseNeed({...s,ra:i,rb:j},sol)});
+ }
+ if(!solutions.length){$('copyMessage').textContent='해당 조합의 유효한 기본 쿨타임이 없습니다.';return;}
+ solutions.sort((x,y)=>x.baseNeed-y.baseNeed||y.i+y.j-x.i-x.j);
+ const best=solutions[0];$('rankA').value=best.i;$('rankB').value=best.j;
+ $('cdA').value=a.cd[best.i-1];$('cdB').value=b.cd[best.j-1];
+ render();$('copyMessage').textContent=`이론 최저: ${s.a}${best.i}·${s.b}${best.j} / 필요 ${mfEligible(s)&&s.mf?'상시 가속 (W 유지 가정)':'총가속'} ${Math.ceil(best.baseNeed-1e-9)}. 레벨·충전형·재시전·실전 가능 여부는 별도로 확인하세요.`;
+}
+function shareHash(){return '#s='+encodeURIComponent(JSON.stringify(state()));}
+async function doCopy(v,msg){try{await navigator.clipboard.writeText(v)}catch(e){const field=document.createElement('textarea');field.value=v;document.body.append(field);field.select();document.execCommand('copy');field.remove()}$('copyMessage').textContent=msg;}
+function applyShare(q){
+ if(!DATA[q.c])return;
+ $('modeOverride').checked=q.mo!==false;
+ DATA[q.c]=packagedData(q.c);
+ putSpells([q.a,q.ra,q.b,q.rb]);
+ // Migrate old links carrying the incorrect 0.25 s cooldown. Preserve other manual values.
+ $('cdA').value=teemoSide(q,'A')&&Number(q.ca)===0.25?TEEMO_R.cd[q.ra-1]:q.ca;$('cdB').value=teemoSide(q,'B')&&Number(q.cb)===0.25?TEEMO_R.cd[q.rb-1]:q.cb;$('haste').value=q.h;$('refund').value=q.p;
+ $('purist').checked=!!q.pu;$('mfBuff').checked=q.mf===true;$('special').checked=!!q.sp;
+ extraEdit=true;$('extraA').value=q.x||0;$('extraB').value=q.y||0;
+ render();
+}
+function readShare(){try{const match=location.hash.match(/^#s=(.*)$/);return match?JSON.parse(decodeURIComponent(match[1])):null}catch(e){return null}}
+function makeSuggestions(){
+ const rows=[['티모','W5 + R3','버섯 충전 기준 · 실전 미검증'],['애쉬','E4 + R3','충전형 E 실전 예외'],['질리언','Q1 + W5','W의 자체 10초 환급'],['질리언','E1 + W5','이속·둔화 중심'],['소나','Q5 + W5','아수라장 Q 10초'],['나미','Q3 + W5','CC·힐'],['럭스','Q5 + W5','속박·보호막'],['아리','Q5 + W3','W를 3레벨에 고정'],['브랜드','W3 + E5','발화 연계'],['바루스','Q5 + E4','Q 차지 시점 주의'],['제라스','W4 + E5','포킹·CC'],['미스 포츈','W5 + E5','순수주의자 적용 시 W 추가 가속 비교 가능'],['마오카이','W1 + E5','W를 일부러 1레벨'],['블리츠크랭크','Q1 + R3','R 3레벨 필요'],['룰루','Q5 + E5','보호막'],['모르가나','Q5 + W5','도트 자체 쿨감']];
+ for(const [name,part,note] of rows){
+  const m=part.match(/([QWER])(\d+) \+ ([QWER])(\d+)/),d=LEGACY[name],a=m[1],ra=+m[2],b=m[3],rb=+m[4];
+  const A=d.spells[a].cd[ra-1],B=d.spells[b].cd[rb-1],X=name==='질리언'&&a==='W'?10:0,Y=name==='질리언'&&b==='W'?10:0;
+  const answer=calc(A,B,.3,0,X,Y),need=answer?Math.ceil(answer.need-1e-9):'–';
+  const row=document.createElement('tr');
+  for(const str of [name,part,String(need),note]){const cell=document.createElement('td');cell.textContent=str;row.appendChild(cell);}
+  const cell=document.createElement('td'),btn=document.createElement('button');btn.textContent='불러오기';btn.addEventListener('click',async()=>{
+   $('champSearch').value='';fillRoster();$('champ').value=name;$('modeOverride').checked=true;
+   $('haste').value=need;$('purist').checked=false;$('mfBuff').checked=true;$('refund').value=30;
+   await loadChampion(name,[a,ra,b,rb]);scrollTo({top:0,behavior:'smooth'});
+  });cell.appendChild(btn);row.appendChild(cell);$('suggestions').appendChild(row);
+ }
+}
+$('champSearch').addEventListener('input',fillRoster);
+$('champ').addEventListener('change',()=>loadChampion($('champ').value));
+$('modeOverride').addEventListener('change',()=>{if(!currentName)return;const s=state();DATA[currentName]=packagedData(currentName);putSpells([s.a,s.ra,s.b,s.rb]);$('champnote').textContent=DATA[currentName]?.note||'';render();});
+for(const side of ['A','B']){
+ $('spell'+side).addEventListener('change',()=>{setRanks(side,1);extraEdit=false;setExtra();render();});
+ $('rank'+side).addEventListener('change',()=>updateCD(side));
+}
+for(const key of ids.filter(x=>!['champ','spellA','spellB','rankA','rankB'].includes(x))){
+ $(key).addEventListener('input',()=>{if(key==='extraA'||key==='extraB')extraEdit=true;render();});
+}
+$('best').addEventListener('click',optimize);
+$('reset').addEventListener('click',()=>{if(currentName)loadChampion(currentName);if(DATA[currentName]){putSpells(DATA[currentName].default);render();}});
+$('copySummary').addEventListener('click',()=>{const s=state();doCopy(`증바람 무한스킬 대마법사 계산기 (26.23 일반 / 26.22 모드 참고)\n${s.c}: ${s.a}${s.ra}(${s.ca}초) ↔ ${s.b}${s.rb}(${s.cb}초)\n현재 ${mfGain(s)?'상시':'총'} 가속 ${s.h}${mfGain(s)?` / W 추가 +${fmt(mfGain(s))} / W 유지 총 ${fmt(s.h+mfGain(s))}`:''} / 필요 ${mfGain(s)?'상시 가속 (W 유지 가정)':'가속'} ${$('need').textContent} / 순수주의자 ${s.pu?'적용':'미적용'}\n이론상 판정으로 실제 아수라장 특수 쿨타임과 효과는 검증 필요.`, '계산 결과를 복사했어요.');});
+$('copyLink').addEventListener('click',()=>{doCopy(location.href.split('#')[0]+shareHash(),'현재 설정 링크를 복사했습니다.');});
+makeSuggestions();
+fillRoster();
+const initial=readShare();if(initial?.c){pendingShare=initial;}
+if(!initial){$('champ').value='애쉬';loadChampion('애쉬');}
+else if(LEGACY[initial.c]){$('champ').value=initial.c;loadChampion(initial.c);applyShare(initial);}
+getRoster().then(()=>{
+ if(pendingShare?.c&&ROSTER[pendingShare.c]){
+  const q=pendingShare;$('champSearch').value='';fillRoster();$('champ').value=q.c;loadChampion(q.c,[q.a,q.ra,q.b,q.rb]);
+ }else if(currentName&&ROSTER[currentName]&&!DETAILS[currentName]){
+  loadChampion(currentName);
+ }
+});
+</script></body></html>
